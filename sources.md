@@ -87,6 +87,16 @@ look undercounts (Target proved this).
 
 ## scrape.js behavior notes (2026-08-02, local test runs)
 
+- **Office Depot — post-scrape verification block, 2026-11-30.** `scrape.js`
+  itself succeeded (40 kept, no errors), but 11 straight Playwright
+  verification attempts against a product page over the following ~10
+  minutes all got HTTP 502 "upstream request failed" from officedepot.com
+  itself (confirmed site-wide: the homepage and a second, unrelated product
+  page failed identically). Looks like the site rate-limits/blocks a session
+  after the scrape's own request volume, separate from its normal "reliably
+  readable" behavior. If verification 502s right after a run's scrape, don't
+  burn more than a few retries — treat it as blocked for the rest of that run
+  and log the candidate to CANDIDATES.md unverified rather than stalling.
 - **Back Market** — intermittent Cloudflare ("Just a moment"). Worked in the
   first probe, blocked in later runs. Expect flakiness; error lines are normal.
 - **B&H, Micro Center** — occasionally Cloudflare-challenge one query then
