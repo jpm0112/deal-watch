@@ -12,6 +12,9 @@ via the normal verification path.
 
 | Date | Item | Title | Price | Source | Gap | Link |
 |---|---|---|---|---|---|---|
+| 2026-11-30 | `ups` | APC Back-UPS Pro Compact Tower 850VA LCD Screen 8 Outlet (BX850M) (1000va tier) | $161.99 | staples | 17.0% below this run's clean 1000va-tier median $195.09 (need 20%); FLAT — unchanged at $161.99 across its 3 sightings (2026-10-28, 11-04, 11-30), first time written down in this file | https://www.staples.com/apc-back-ups-pro-compact-tower-850va-lcd-screen-8-outlet-bx850m/product_2724570 |
+| 2026-11-30 | `streaming-stick` | Google Chromecast with Google TV Streaming Media Player, White (GA01919) (google tier) | $51.49 | staples | 10.3% below this run's clean google-tier median $57.39 (need 20%); FLAT — unchanged at $51.49 across 9 sightings since 2026-10-28, first time written down in this file | https://www.staples.com/google-chromecast-with-google-tv-streaming-media-player-white-ga01919-us/product_24466916 |
+| 2026-11-30 | `ups` | APC UPS Battery Backup, 900VA UPS with 6 Backup Battery Outlets, USB Type-C, White (BE900G3) (1000va tier) | $166.99 | staples | 14.4% below this run's clean 1000va-tier median $195.09 (need 20%); now confirmed FLAT on its second sighting, unchanged from $166.99 logged 2026-11-17 — the going rate, not a promo. Pure-sine-wave must-have still unconfirmed (Staples 403'd again this run) | https://www.staples.com/apc-ups-battery-backup-900va-ups-with-6-backup-battery-outlets-usb-type-c-white-be900g3/product_24622598 |
 <!-- Row template (routine prepends below this line, top 5 per run max):
 | YYYY-MM-DD | `watchlist-id` | <title, truncated> | $XX.XX | bestbuy | 12% below run median (need 20%) | <url> |
 -->
