@@ -87,16 +87,33 @@ look undercounts (Target proved this).
 
 ## scrape.js behavior notes (2026-08-02, local test runs)
 
-- **Office Depot — post-scrape verification block, 2026-11-30.** `scrape.js`
-  itself succeeded (40 kept, no errors), but 11 straight Playwright
-  verification attempts against a product page over the following ~10
-  minutes all got HTTP 502 "upstream request failed" from officedepot.com
-  itself (confirmed site-wide: the homepage and a second, unrelated product
-  page failed identically). Looks like the site rate-limits/blocks a session
-  after the scrape's own request volume, separate from its normal "reliably
-  readable" behavior. If verification 502s right after a run's scrape, don't
-  burn more than a few retries — treat it as blocked for the rest of that run
-  and log the candidate to CANDIDATES.md unverified rather than stalling.
+- **Office Depot — post-scrape verification block, 2026-11-30, confirmed again
+  2026-12-01.** `scrape.js` itself succeeded both runs (40, then 40, kept, no
+  errors), but verification against the product page afterward got HTTP 502
+  "upstream request failed" both times — on 2026-12-01 the homepage itself
+  timed out outright rather than 502ing, after a 15s-then-retry wait, still
+  site-wide. Two-for-two now: this is a durable session-level lockout the
+  scrape's own request volume triggers, not a one-off. If verification 502s
+  or times out right after a run's scrape, don't burn more than a couple
+  retries — treat it as blocked for the rest of that run and log the
+  candidate to CANDIDATES.md unverified rather than stalling. Worth trying a
+  fresh browser context/session (not just a fresh page) on a future run to
+  see if that avoids the lockout, since the block appears to key off
+  something scrape.js's session leaves behind.
+- **Visible — URL restructuring, 2026-12-01.** Smartphone product URLs moved
+  from `/shop/smartphones/<slug>` to `/buy/phones/<slug>` (the search page
+  `/shop/smartphones` itself still works and still lists prices as "Full
+  Price of X is $Y", but the per-listing links now point at the new path).
+  Because `baseline.js` keys history by URL, every Visible listing read a
+  false "NEW" today even for prices unchanged for months (TCL K33 $105,
+  Galaxy A17 5G $199, moto g play 2026 $229.99 — all confirmed matching their
+  old-URL history). One listing's scraped price did NOT match its history —
+  Motorola moto g power - 2026 read $115 today vs. a flat $299.99 since
+  2026-08; the live page confirms $299.99 is still correct, so $115 was a
+  scraper misread on the new page layout, not a real drop (recorded via
+  verify.js, not NOISE.md, per NOISE.md's "wrong price alone" rule). Treat
+  any Visible "NEW" status with suspicion until enough runs accumulate on the
+  new URL path to tell real first-sightings from this migration artifact.
 - **Back Market** — intermittent Cloudflare ("Just a moment"). Worked in the
   first probe, blocked in later runs. Expect flakiness; error lines are normal.
 - **B&H, Micro Center** — occasionally Cloudflare-challenge one query then
