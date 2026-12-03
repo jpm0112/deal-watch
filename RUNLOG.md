@@ -447,3 +447,4 @@ all, which is different from a week with no deals.
   No product pages needed opening for a clean verified hit this run (the one listing that cleared a bar and passed the movement gate was blocked on verification, per above). 2 NOISE.md additions (Siri Remote accessory; see also sources.md's new Office Depot post-scrape-block note). No watchlist.md changes needed. 4 CANDIDATES.md rows prepended: the unverified Office Depot UPS DROP (top priority next run), BX850M (new to log), Chromecast (new to log), BE900G3 (FLAT confirmed on 2nd sighting).
 
   **0 verified hits, 4 new candidates (1 of which cleared a hit bar but couldn't be verified).** No must-buy, no GitHub issue.
+- 2026-12-03T14:01:58Z — run started
