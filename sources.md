@@ -121,6 +121,23 @@ look undercounts (Target proved this).
 - Yield varies run to run (anti-bot serving is nondeterministic). A site
   yielding 0 in one run and 25 in the next is normal; only a site erroring
   consistently across weeks needs attention.
+- **Visible — catalog/URL migration, 2026-12-03.** Visible moved its phone
+  storefront from `/shop/smartphones/<slug>` to `/buy/phones/<slug>`. This
+  run's scrape returned a mix: 4 legacy `/shop/smartphones/` URLs (Galaxy
+  A37 5G, Galaxy A17 5G, TCL K33 5G, iPhone 13 mini pre-owned) and 15
+  `/buy/phones/` URLs, including several models never seen before
+  (iPhone 17e, iPhone 16e, Pixel 10a, Galaxy A26 5G, Galaxy A27 5G, Moto
+  Edge 2025/2026, Moto Razr 2024, Moto G Stylus/Power 2026) alongside
+  re-sightings of already-tracked models (TCL K33 5G, Galaxy A37 5G,
+  Galaxy A17 5G, moto g play 2026, moto g 2026) at their same long-standing
+  full-retail prices, now under the new path. Because `baseline.js` matches
+  by URL, every `/buy/phones/` row reads as `NEW` this run even for models
+  with 50+ days of flat history under the old URL — not a real price
+  change, just lost history from the path change. Expect this to self-heal
+  over the next few runs as the new URLs accumulate their own sightings;
+  don't re-NOISE.md these as "fake drops" if a `/buy/phones/` row looks
+  like a big gap next week — check whether it's the same old full-retail
+  price first.
 
 ---
 
