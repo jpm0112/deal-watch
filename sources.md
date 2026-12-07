@@ -118,6 +118,24 @@ look undercounts (Target proved this).
 - **Known noise**: "Save $50"-style badges get captured as prices. scrape.js
   now skips price nodes labelled save/off/was/reg/msrp/%, but verification on
   the product page is still the rule, not the exception.
+- **Visible — broken `/buy/phones/` route, confirmed 2026-12-07.** The search
+  page (`/shop/smartphones`) sometimes serves product-card links pointing at
+  `/buy/phones/<slug>` instead of the usual `/shop/smartphones/<slug>`. That
+  `/buy/phones/` path is a genuinely broken deployment, not a bot block: a
+  real browser hitting it gets HTTP 200 but the page's own Next.js JS chunks
+  404 (`/buy/_next/static/chunks/.../page-*.js`), so it never hydrates past
+  "This page couldn't load" — confirmed on repeated direct loads, console
+  errors and all. Two effects: (1) baseline.js keys listings by URL, so every
+  phone card served with this link variant reads **NEW** this run even
+  though it's the same long-standing FLAT listing under the old URL — six of
+  this run's seven hotspot-phone "candidates" were this artifact, not real
+  news, and were excluded from CANDIDATES.md on that basis; (2) at least one
+  card's scraped price was flatly wrong for its product — Samsung Galaxy A37
+  5G scraped at $115.00 via the broken link, but the real `/shop/smartphones/
+  samsung-galaxy-a37-5g` page (confirmed on-page) charges $449.00, unchanged
+  from every prior sighting. Corrected via `verify.js`. Re-probe before
+  trusting a Visible "NEW" or outlier price again; if `/buy/phones/` still
+  404s its own chunks, treat any price scraped through it as unverified.
 - Yield varies run to run (anti-bot serving is nondeterministic). A site
   yielding 0 in one run and 25 in the next is normal; only a site erroring
   consistently across weeks needs attention.
