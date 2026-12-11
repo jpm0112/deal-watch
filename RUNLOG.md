@@ -461,3 +461,5 @@ all, which is different from a week with no deals.
   2 NOISE.md additions (CyberPower ST900U, CyberPower EC750G — both confirmed simulated-sine-wave via manufacturer/retailer spec pages, same durable reason as every other non-PFC/non-"Pro" CyberPower and APC Back-UPS line already on file). No watchlist.md/sources.md changes needed — no new keyword collisions found, and Office Depot's intermittent-block note already covers today's timeout. 4 CANDIDATES.md rows prepended (officedepot 9817382 resolution, Galaxy A37 NEW, Eaton Tripp Lite suspected artifact, iPhone 13 suspected artifact), all described above.
 
   **0 verified hits, 4 new candidates.** No must-buy, no GitHub issue.
+
+- 2026-12-11T14:01:22Z — run started
