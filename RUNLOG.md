@@ -471,3 +471,4 @@ all, which is different from a week with no deals.
   No product pages needed opening — nothing both cleared a bar and passed the movement gate (MOVED/DROP in the decreasing direction) this run; BN1500M2 cleared the cross-sectional bar but only matched its own standing low, not a new one. No NOISE.md additions (no new durable-junk pattern found). No watchlist.md/sources.md changes needed. 0 CANDIDATES.md rows added — every near-miss and HIT this run was an exact repeat (same price, same URL) of entries already logged in prior runs; nothing represented new information.
 
   **0 verified hits, 0 new candidates.** No must-buy, no GitHub issue.
+- 2026-12-16T14:01:17Z — run started
