@@ -491,3 +491,4 @@ all, which is different from a week with no deals.
   No product pages needed opening for a DEALS.md verification this run — nothing both cleared a bar and passed the movement gate (every HIT was FLAT; the one MOVED HIT, BN1500M2, only matched its own standing low). Pages were opened instead to resolve the 4 scraper artifacts above, written up here rather than NOISE.md since none required excluding a URL from a median — each resolved to its ordinary recurring FLAT price via verify.js. No NOISE.md additions. No watchlist.md/sources.md changes needed. 0 CANDIDATES.md rows added — every near-miss and HIT this run was an exact repeat (same price, same URL) of entries already logged in prior runs; nothing represented new information.
 
   **0 verified hits, 0 new candidates.** No must-buy, no GitHub issue.
+- 2026-12-18T14:01:07Z — run started
